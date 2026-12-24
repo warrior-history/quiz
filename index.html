@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>इतिहास क्विज़ महामुकाबला</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky1:#f8b878;--sky2:#fdf0d5;--sun:#ff8c2a;--hill:#c9895f;--fort:#7a3320;--bg:#e9eef2;--card:#fff;--ink:#1d2a3a;--main:#9c3b22;--on:#fff;--gold:#c48a12;--ok:#cdebd3;--line:#c5cfd8;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--sky1:#081028;--sky2:#322a55;--sun:#f3edd0;--hill:#2b2748;--fort:#100c1e;--bg:#131b26;--card:#1e2937;--ink:#eef2f6;--main:#e0785a;--on:#1a0d08;--gold:#f0bd4a;--ok:#1f4a31;--line:#3a495b}}
+:root[data-theme="dark"]{color-scheme:dark;--sky1:#081028;--sky2:#322a55;--sun:#f3edd0;--hill:#2b2748;--fort:#100c1e;--bg:#131b26;--card:#1e2937;--ink:#eef2f6;--main:#e0785a;--on:#1a0d08;--gold:#f0bd4a;--ok:#1f4a31;--line:#3a495b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Mukta,sans-serif}
+main{max-width:30rem;margin:auto;padding:1rem}
+h1,h2{font-family:'Rozha One',serif;font-weight:400;line-height:1.35;margin:.4rem 0;color:var(--main)}
+button,input{font:inherit;width:100%;box-sizing:border-box;border-radius:10px;padding:.7rem 1rem;margin:.35rem 0}
+button{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:left;cursor:pointer}
+button.go{background:var(--main);color:var(--on);border-color:var(--main);font-weight:700;text-align:center}
+input{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.box,details{background:var(--card);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0}
+.right{background:var(--ok);border-radius:10px;padding:.7rem 1rem}
+.gift{border:3px solid var(--gold)}
+summary{cursor:pointer;font-weight:700}
+svg{width:100%;border-radius:8px}
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;border-radius:0}
+#app{box-sizing:border-box;width:calc(100% - 1.5rem);margin:105px auto 1.5rem;border-radius:18px;background:color-mix(in srgb,var(--bg) 86%,transparent)}
+.g,.r{color:#fff}.g{background:#1e7f3c;border-color:#1e7f3c}.r{background:#b3261e;border-color:#b3261e}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.sc div{background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:.3rem .8rem}.sc div:nth-child(even){text-align:right}.sc b{font-size:1.5rem}
+#lg{width:auto;float:right;padding:.2rem .8rem}h1,h2,.sc{clear:both}
+</style>
+</head>
+<body>
+<svg class="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<rect width="400" height="800" fill="url(#sky)"/>
+<circle cx="320" cy="60" r="30" style="fill:var(--sun)"/>
+<path d="M50 60q8-8 16 0q8-8 16 0M100 40q6-6 12 0q6-6 12 0" fill="none" stroke-width="2" style="stroke:var(--fort)"/>
+<path d="M0 650Q90 540 200 630T400 590V800H0Z" style="fill:var(--hill)"/>
+<path d="M235 596V535" stroke-width="3" style="stroke:var(--fort)"/><path d="M236 536l38 12-38 12z" fill="#ff8a00"/>
+<path d="M0 800V690h20v-12h14v12h14v-12h14v12h18v-50h-6v-14h12v8h10v-8h12v8h10v-8h12v14h-6v50h30v-12h14v12h14v-12h14v12h14v-80h-8v-16h14v9h12v-9h14v9h12v-9h14v16h-8v80h30v-12h14v12h14v-12h14v12h14v-55h-6v-14h12v8h10v-8h12v14h-6v55h30V800ZM222 800v-55a13 13 0 0 1 26 0v55Z" fill-rule="evenodd" style="fill:var(--fort)"/>
+</svg>
+<main id="app"></main>
+<script>
+const L=[[
+"नालंदा विश्वविद्यालय के खंडहर किस राज्य में हैं?|बिहार|उत्तर प्रदेश|ओडिशा|पश्चिम बंगाल",
+"महाराणा प्रताप किस राज्य के शासक थे?|मेवाड़|मारवाड़|आमेर|बूंदी",
+"महाराणा प्रताप के प्रसिद्ध घोड़े का नाम क्या था?|चेतक|बादल|पवन|सारंग",
+"हल्दीघाटी का युद्ध किस साल हुआ?|1576|1526|1556|1761",
+"मौर्य साम्राज्य की स्थापना किसने की?|चंद्रगुप्त मौर्य|अशोक|बिंदुसार|समुद्रगुप्त",
+"कलिंग युद्ध के बाद किस राजा ने अहिंसा अपनाई?|अशोक|चंद्रगुप्त|हर्षवर्धन|कनिष्क",
+"‘अर्थशास्त्र’ किसने लिखा?|कौटिल्य (चाणक्य)|कालिदास|आर्यभट|पाणिनि",
+"भारत का राष्ट्रीय चिह्न कहाँ के सिंह स्तंभ से लिया गया है?|सारनाथ|साँची|बोधगया|वैशाली",
+"सिंधु सभ्यता का विशाल स्नानागार कहाँ मिला?|मोहनजोदड़ो|हड़प्पा|लोथल|कालीबंगा",
+"महाराणा प्रताप के पिता कौन थे?|राणा उदय सिंह|राणा सांगा|राणा कुंभा|राणा रतन सिंह"
+],[
+"महाराणा प्रताप का जन्म कहाँ हुआ था?|कुंभलगढ़|चित्तौड़गढ़|उदयपुर|गोगुंदा",
+"महाराणा प्रताप का जन्म किस साल हुआ?|1540|1530|1550|1562",
+"हल्दीघाटी में अकबर की सेना का नेतृत्व किसने किया?|मान सिंह|टोडरमल|बीरबल|बैरम खाँ",
+"महाराणा प्रताप का पहला राजतिलक कहाँ हुआ?|गोगुंदा|चावंड|कुंभलगढ़|उदयपुर",
+"किसने अपना धन देकर प्रताप की मदद की?|भामाशाह|टोडरमल|बीरबल|अबुल फ़ज़ल",
+"1582 के किस युद्ध में प्रताप को बड़ी जीत मिली?|दिवेर|खानवा|तराइन|गिरी सुमेल",
+"प्रताप की आख़िरी राजधानी कौन सी थी?|चावंड|आमेर|जोधपुर|अजमेर",
+"हल्दीघाटी में प्रताप की ओर से लड़ने वाले अफ़ग़ान सेनापति कौन थे?|हकीम खाँ सूरी|शेर शाह सूरी|आसफ़ खाँ|अधम खाँ",
+"चित्तौड़गढ़ का विजय स्तंभ किसने बनवाया?|राणा कुंभा|राणा सांगा|राणा उदय सिंह|बप्पा रावल",
+"खानवा (1527) में बाबर से कौन लड़ा?|राणा सांगा|राणा कुंभा|महाराणा प्रताप|पृथ्वीराज चौहान",
+"1192 में पृथ्वीराज चौहान को किसने हराया?|मुहम्मद गोरी|महमूद ग़ज़नवी|बाबर|अलाउद्दीन खिलजी",
+"महाराणा प्रताप का निधन किस साल हुआ?|1597|1576|1605|1615"
+],[
+"नालंदा की स्थापना किसके समय मानी जाती है?|कुमारगुप्त प्रथम|अशोक|कनिष्क|हर्षवर्धन",
+"लगभग 1200 में नालंदा को किसने नष्ट किया?|बख्तियार खिलजी|तैमूर|महमूद ग़ज़नवी|नादिर शाह",
+"किस चीनी यात्री ने नालंदा में पढ़ाई की?|ह्वेनसांग|फाह्यान|मार्को पोलो|इब्न बतूता",
+"नालंदा के पुस्तकालय परिसर का नाम क्या था?|धर्मगंज|ज्ञानपुर|विद्यालोक|शांतिनिकेतन",
+"नालंदा के खंडहर यूनेस्को विश्व धरोहर कब बने?|2016|1983|1999|2021",
+"‘आर्यभटीय’ किसने लिखा?|आर्यभट|वराहमिहिर|ब्रह्मगुप्त|चरक",
+"विक्रमशिला विश्वविद्यालय किसने बनवाया?|धर्मपाल|गोपाल|देवपाल|महीपाल",
+"‘भारत का नेपोलियन’ किसे कहा जाता है?|समुद्रगुप्त|स्कंदगुप्त|अशोक|अकबर",
+"हर्षवर्धन की प्रसिद्ध राजधानी कौन सी थी?|कन्नौज|उज्जैन|पाटलिपुत्र|तक्षशिला",
+"पहली बौद्ध संगीति कहाँ हुई?|राजगृह|वैशाली|पाटलिपुत्र|कश्मीर",
+"गौतम बुद्ध को ज्ञान कहाँ मिला?|बोधगया|लुंबिनी|सारनाथ|कुशीनगर",
+"चंद्रगुप्त के दरबार में आया यूनानी राजदूत कौन था?|मेगस्थनीज़|सिकंदर|सेल्यूकस|प्लिनी",
+"कोणार्क का सूर्य मंदिर किस राज्य में है?|ओडिशा|गुजरात|तमिलनाडु|बिहार",
+"‘अभिज्ञानशाकुंतलम्’ किसने लिखा?|कालिदास|भास|बाणभट्ट|तुलसीदास"
+]];
+const GIFT=[
+`<h2>तोहफ़ा: नालंदा</h2><svg viewBox="0 0 300 150" role="img" aria-label="नालंदा के स्तूप का रेखाचित्र"><rect width="300" height="150" fill="#bfe0f5"/><rect y="120" width="300" height="30" fill="#5f8f45"/><path d="M40 120h220v-20h-30V80h-30V58h-20V38h-20l-10-16-10 16h-20v20h-20v22H70v20H40z" fill="#a8482e"/><path d="M140 120V96a10 10 0 0 1 20 0v24z" fill="#3f1a10"/><path d="M40 100h220M70 80h160M100 58h100" stroke="#6e2817" stroke-width="2"/></svg><p>बिहार का नालंदा दुनिया के सबसे पुराने आवासीय विश्वविद्यालयों में से एक था। यहाँ दूर-दूर के देशों से विद्यार्थी पढ़ने आते थे।</p>`,
+`<h2>तोहफ़ा: महाराणा प्रताप</h2><details open><summary>कहानी</summary><p>अकबर चाहता था कि प्रताप उसकी अधीनता मान लें, पर उन्होंने आज़ादी चुनी। हल्दीघाटी के बाद भी वे पहाड़ों से लड़ते रहे और मेवाड़ का बड़ा हिस्सा वापस जीत लिया।</p></details><details><summary>समय-रेखा</summary><p>1540: जन्म<br>1572: राजतिलक<br>1576: हल्दीघाटी<br>1582: दिवेर की जीत<br>1597: निधन</p></details><details><summary>रोचक बातें</summary><p>घायल चेतक उन्हें रणभूमि से सुरक्षित ले गया। भील साथियों ने हर कदम पर उनका साथ दिया।</p></details>`,
+`<h2>तोहफ़ा: इतिहास सम्राट</h2><p style="font-size:4rem;margin:0;text-align:center">👑</p><p>आपने तीनों लेवल पार कर लिए!</p>`];
+const E=[[
+"In which state are the ruins of Nalanda University?|Bihar|Uttar Pradesh|Odisha|West Bengal",
+"Which kingdom did Maharana Pratap rule?|Mewar|Marwar|Amer|Bundi",
+"What was the name of Maharana Pratap's famous horse?|Chetak|Badal|Pawan|Sarang",
+"In which year was the Battle of Haldighati?|1576|1526|1556|1761",
+"Who founded the Maurya Empire?|Chandragupta Maurya|Ashoka|Bindusara|Samudragupta",
+"Which king embraced non-violence after the Kalinga War?|Ashoka|Chandragupta|Harshavardhana|Kanishka",
+"Who wrote the Arthashastra?|Kautilya (Chanakya)|Kalidasa|Aryabhata|Panini",
+"India's national emblem comes from the lion capital at?|Sarnath|Sanchi|Bodh Gaya|Vaishali",
+"Where was the Great Bath of the Indus civilisation found?|Mohenjo-daro|Harappa|Lothal|Kalibangan",
+"Who was Maharana Pratap's father?|Rana Udai Singh|Rana Sanga|Rana Kumbha|Rana Ratan Singh"
+],[
+"Where was Maharana Pratap born?|Kumbhalgarh|Chittorgarh|Udaipur|Gogunda",
+"In which year was Maharana Pratap born?|1540|1530|1550|1562",
+"Who led Akbar's army at Haldighati?|Man Singh|Todar Mal|Birbal|Bairam Khan",
+"Where was Pratap's first coronation?|Gogunda|Chavand|Kumbhalgarh|Udaipur",
+"Who helped Pratap with his wealth?|Bhamashah|Todar Mal|Birbal|Abul Fazl",
+"Which 1582 battle was a major victory for Pratap?|Dewair|Khanwa|Tarain|Giri Sumel",
+"What was Pratap's last capital?|Chavand|Amer|Jodhpur|Ajmer",
+"Which Afghan commander fought for Pratap at Haldighati?|Hakim Khan Sur|Sher Shah Suri|Asaf Khan|Adham Khan",
+"Who built the Vijay Stambh at Chittorgarh?|Rana Kumbha|Rana Sanga|Rana Udai Singh|Bappa Rawal",
+"Who fought Babur at Khanwa (1527)?|Rana Sanga|Rana Kumbha|Maharana Pratap|Prithviraj Chauhan",
+"Who defeated Prithviraj Chauhan in 1192?|Muhammad Ghori|Mahmud of Ghazni|Babur|Alauddin Khilji",
+"In which year did Maharana Pratap die?|1597|1576|1605|1615"
+],[
+"In whose reign was Nalanda founded?|Kumaragupta I|Ashoka|Kanishka|Harshavardhana",
+"Who destroyed Nalanda around 1200?|Bakhtiyar Khilji|Timur|Mahmud of Ghazni|Nadir Shah",
+"Which Chinese traveller studied at Nalanda?|Xuanzang|Faxian|Marco Polo|Ibn Battuta",
+"What was Nalanda's library complex called?|Dharmaganja|Gyanpur|Vidyalok|Shantiniketan",
+"When did Nalanda's ruins become a UNESCO World Heritage Site?|2016|1983|1999|2021",
+"Who wrote the Aryabhatiya?|Aryabhata|Varahamihira|Brahmagupta|Charaka",
+"Who founded Vikramashila University?|Dharmapala|Gopala|Devapala|Mahipala",
+"Who is called the Napoleon of India?|Samudragupta|Skandagupta|Ashoka|Akbar",
+"What was Harshavardhana's famous capital?|Kannauj|Ujjain|Pataliputra|Taxila",
+"Where was the First Buddhist Council held?|Rajgriha|Vaishali|Pataliputra|Kashmir",
+"Where did Gautama Buddha attain enlightenment?|Bodh Gaya|Lumbini|Sarnath|Kushinagar",
+"Which Greek ambassador came to Chandragupta's court?|Megasthenes|Alexander|Seleucus|Pliny",
+"In which state is the Konark Sun Temple?|Odisha|Gujarat|Tamil Nadu|Bihar",
+"Who wrote Abhijnanashakuntalam?|Kalidasa|Bhasa|Banabhatta|Tulsidas"
+]];
+const GE=[`<h2>Gift: Nalanda</h2>${GIFT[0].match(/<svg[\s\S]*<\/svg>/)[0]}<p>Nalanda in Bihar was one of the world's oldest residential universities. Students came from far-off lands.</p>`,
+`<h2>Gift: Maharana Pratap</h2><details open><summary>Story</summary><p>Akbar wanted Pratap to accept his rule, but Pratap chose freedom. After Haldighati he fought on from the hills and won back much of Mewar.</p></details><details><summary>Timeline</summary><p>1540: birth<br>1572: coronation<br>1576: Haldighati<br>1582: victory at Dewair<br>1597: death</p></details><details><summary>Did you know?</summary><p>The wounded Chetak carried him to safety. His Bhil companions stood by him.</p></details>`,
+`<h2>Gift: Emperor of History</h2><p style="font-size:4rem;margin:0;text-align:center">👑</p><p>You cleared all three levels!</p>`];
+const app=document.getElementById('app'),$=i=>document.getElementById(i);
+let en=false,cur,P,lv,todo,order,qi,t,ops,picks,db=null,bad=false;
+if(window.claude&&claude.use)claude.use('db').then(d=>db=d).catch(()=>{});
+const T=(h,e)=>en?e:h;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length;--i>0;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const view=f=>{cur=f;f();scrollTo(0,0)};
+function paint(h,next,label){app.innerHTML=`<button id="lg">${en?'हिंदी':'English'}</button>`+h+(next?`<button class="go" id="nx">${label}</button>`:'');$('lg').onclick=()=>{en=!en;cur()};if(next)$('nx').onclick=next}
+function home(){view(()=>{paint(`<h1>${T('इतिहास क्विज़ महामुकाबला','History Quiz Battle')}</h1><div class="box">${T('3 लेवल: 10, 12 और 14 सवाल। हर लेवल में सिर्फ़ 1 गलती माफ़।','3 levels: 10, 12 and 14 questions. Only 1 mistake allowed per level.')}</div>`+[1,2,4].map(k=>`<button data-k="${k}">${k==1?T('अकेले (अपने फ़ोन पर)','Solo (on your own phone)'):k+T(' खिलाड़ी (एक फ़ोन)',' players (one phone)')}</button>`).join('')+`<button id="lb">🏆 ${T('लीडरबोर्ड','Leaderboard')}</button><button class="go" id="inv">${T('दोस्त के लिए लिंक कॉपी करें','Copy link for a friend')}</button><div id="msg"></div>`);app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>names(+b.dataset.k));$('lb').onclick=board;$('inv').onclick=async()=>{const u=location.href,m=$('msg'),note='';try{await navigator.clipboard.writeText(u);m.innerHTML=`<div class="box">✅ ${T('लिंक कॉपी हो गया। अब WhatsApp या Instagram पर पेस्ट करें।','Link copied. Paste it in WhatsApp or Instagram.')}<br>${note}</div>`}catch(e){m.innerHTML=`<div class="box">${T('लिंक को दबाकर रखें और कॉपी करें।','Press and hold the link to copy it.')}<input readonly value="${u}">${note}</div>`}}})}
+function names(k){view(()=>{const v=[...app.querySelectorAll('input')].map(x=>x.value);paint(`<h2>${T('नाम लिखें','Enter names')}</h2>`+Array.from({length:k},(_,i)=>`<input maxlength="20" placeholder="${T('खिलाड़ी','Player')} ${i+1}">`).join(''),()=>{P=[...app.querySelectorAll('input')].map((x,i)=>{const raw=x.value.trim()||T('खिलाड़ी ','Player ')+(i+1);return{raw,n:esc(raw),id:Date.now().toString(36)+i+Math.random().toString(36).slice(2,6),total:0,pt:0}});lv=0;level()},T('खेल शुरू करें','Start game'));app.querySelectorAll('input').forEach((x,i)=>x.value=v[i]||'')})}
+function level(){todo=[...P];intro()}
+function intro(){view(()=>paint(`<h1>${T('लेवल','Level')} ${lv+1}</h1><div class="box">${T('सवाल','Questions')}: ${L[lv].length}<br>${T('पास होने के लिए सही जवाब','Correct answers needed')}: ${L[lv].length-1}<br><b>${todo.map(p=>p.n).join(', ')}</b></div>`,()=>{todo.forEach(p=>p.s=0);order=mix(L[lv].map((_,i)=>i));qi=0;ask()},T('सवाल दिखाएँ','Show question')))}
+function ask(){ops=mix([0,1,2,3]);t=0;picks=[];turn()}
+const Q=()=>(en?E:L)[lv][order[qi]].split('|');
+const sc=()=>`<div class="sc">${todo.map(p=>`<div>${p.n}<br><b>${p.s}</b> ${T('अंक','pts')}</div>`).join('')}</div>`;
+function turn(){todo.length>1?view(()=>paint(`<h2>${T('फ़ोन '+todo[t].n+' को दीजिए','Pass the phone to '+todo[t].n)}</h2>`,show,T('मैं तैयार हूँ',"I'm ready"))):show()}
+function show(){let done=null;view(()=>{const a=Q();paint(sc()+`<p>${T('सवाल','Question')} ${qi+1}/${order.length}: <b>${todo[t].n}</b></p><h2>${a[0]}</h2>`+ops.map(o=>`<button class="o ${done===o?(o?'r':'g'):''}" ${done===null?'':'disabled'}>${a[o+1]}${done===o?(o?' ❌':' ✅'):''}</button>`).join(''),done!==null&&(()=>++t<todo.length?turn():reveal()),T('आगे बढ़ें','Next'));app.querySelectorAll('.o').forEach((b,i)=>b.onclick=()=>{done=ops[i];picks.push(done);if(!done)todo[t].s++;cur()})})}
+function reveal(){view(()=>{const a=Q();paint(sc()+`<h2>${a[0]}</h2>`+ops.map(o=>{const who=todo.filter((p,i)=>picks[i]===o).map(p=>p.n).join(', ');return`<div class="box ${o?who?'r':'':'g'}">${o?who?'❌ ':'':'✅ '}${a[o+1]}${who?' ('+who+')':''}</div>`}).join(''),()=>++qi<order.length?ask():result(),T('आगे बढ़ें','Next'))})}
+function store(){try{return JSON.parse(localStorage.getItem('sc'))||{}}catch(e){return{}}}
+function save(p){const r=store();r[p.id]={n:p.raw,p:p.pt};try{localStorage.setItem('sc',JSON.stringify(r))}catch(e){}}
+function result(){const need=order.length-1,all=todo,won=all.filter(p=>p.s>=need),g=lv;bad=false;won.forEach(p=>p.total+=p.s);todo=all.filter(p=>p.s<need);all.forEach(p=>{p.pt=Math.max(p.pt,p.total+(p.s<need?p.s:0));save(p)});
+view(()=>paint(`<h1>${T('नतीजा','Result')}</h1><div class="box">${all.map(p=>`${p.n}: ${p.s}/${order.length}, <b>${p.s>=need?T('पास 🎉','Passed 🎉'):T('दोबारा खेलें','Try again')}</b>`).join('<br>')}${bad?'<br>⚠️ '+T('स्कोर साझा लीडरबोर्ड में सेव नहीं हुआ।','Score was not saved to the shared leaderboard.'):''}</div>`+(won.length?`<div class="box gift"><p><b>${won.map(p=>p.n).join(', ')}</b></p>${(en?GE:GIFT)[g]}</div>`:''),todo.length?intro:lv<2?()=>{lv++;level()}:board,todo.length?T('हारने वाले दोबारा खेलें','Retry for those who lost'):lv<2?T('अगला लेवल','Next level'):T('लीडरबोर्ड देखें','See leaderboard')))}
+async function board(){let rows=Object.values(store()),shared=false;
+if(db)try{const s=await db.collection('scores').get();rows=s.docs.map(d=>d.data());shared=true}catch(e){}
+rows.sort((a,b)=>b.p-a.p);
+view(()=>paint(`<h1>🏆 ${T('लीडरबोर्ड','Leaderboard')}</h1>${shared?'':'<p>⚠️ '+T('सिर्फ़ इस फ़ोन के स्कोर।','Scores from this phone only.')+'</p>'}<div class="box">${rows.slice(0,10).map((r,i)=>`${i+1}. ${esc(String(r.n))}: <b>${+r.p||0}</b> ${T('अंक','pts')}`).join('<br>')||T('अभी कोई स्कोर नहीं','No scores yet')}</div>`,home,T('होम','Home')))}
+home();
+</script>
+</body>
+</html>
